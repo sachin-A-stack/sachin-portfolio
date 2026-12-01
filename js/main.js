@@ -1,7 +1,26 @@
 (function(){
 var $=function(s){return document.querySelector(s)},reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // name
-var n=$('#name');"SACHIN".split("").forEach(function(c,i){var s=document.createElement('span');s.setAttribute('aria-hidden','true');s.innerHTML='<i style="--n:'+i+'">'+c+'</i>';n.appendChild(s)});
+// Animated name with static HTML fallback
+var n = $('#name');
+
+if (n) {
+    var nameText = n.textContent.trim() || 'SACHIN';
+
+    // Clear existing fallback before generating animated letters
+    n.textContent = '';
+
+    nameText.split('').forEach(function(c, i) {
+        var s = document.createElement('span');
+
+        s.setAttribute('aria-hidden', 'true');
+
+        s.innerHTML =
+            '<i style="--n:' + i + '">' + c + '</i>';
+
+        n.appendChild(s);
+    });
+}
 // diagram
 var labels=["Robotics","Vision","Embedded","Integration","Mechanics","Simulation"],svg=$('#dia'),NS="http://www.w3.org/2000/svg",h='<circle class="ring" cx="200" cy="200" r="176" fill="none" stroke="rgba(127,224,255,.2)" stroke-dasharray="2 9"/><circle cx="200" cy="200" r="150" fill="none" stroke="rgba(255,255,255,.07)"/>',pts=[];
 for(var i=0;i<6;i++){var a=-Math.PI/2+i*Math.PI/3;pts.push([200+150*Math.cos(a),200+150*Math.sin(a)])}

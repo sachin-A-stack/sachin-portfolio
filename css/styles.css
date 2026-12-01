@@ -459,3 +459,45 @@ footer{padding:22px var(--pad) calc(env(safe-area-inset-bottom,0px) + 22px);disp
   }
 
 }
+/* Mobile hero name visibility fix */
+
+@media (max-width: 600px) {
+
+    .hero .name {
+        z-index: 2;
+        top: 13%;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+
+        font-size: clamp(64px, 19vw, 96px);
+        line-height: 0.9;
+        letter-spacing: -0.04em;
+
+        color: #f5f7fb;
+        background: none;
+        -webkit-text-fill-color: #f5f7fb;
+
+        opacity: 1;
+        visibility: visible;
+
+        text-shadow: 0 3px 18px rgba(0,0,0,0.45);
+    }
+
+    .hero .name span {
+        overflow: visible;
+    }
+
+    .hero .name i {
+        transform: none;
+        animation: none;
+    }
+
+    .hero .cut {
+        z-index: 1;
+    }
+
+    .hero .hcopy {
+        z-index: 4;
+    }
+}
